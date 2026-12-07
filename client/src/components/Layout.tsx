@@ -141,7 +141,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Desktop nav */}
         <nav
           aria-label="Primary navigation"
-          className="hidden border-t border-gray-100 bg-primary-900 text-white dark:border-primary-800 lg:block"
+          className="hidden border-t border-neutral-800 bg-neutral-950 text-white lg:block"
         >
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-1 px-4 py-1.5 sm:px-6">
             {NAV_ITEMS.map((item) => (
@@ -150,10 +150,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                  `rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
                     isActive
-                      ? 'bg-gold-500 text-primary-950 font-semibold'
-                      : 'text-primary-50 hover:bg-primary-800'
+                      ? 'bg-gold-500 text-neutral-950 font-semibold shadow-sm'
+                      : 'text-neutral-200 hover:-translate-y-0.5 hover:bg-neutral-800 hover:text-gold-300'
                   }`
                 }
               >
@@ -208,7 +208,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
           <div className="grid gap-8 md:grid-cols-3">
             <div>
-              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3">
                 {school?.logoUrl ? (
                   <img
                     src={apiUrl(school.logoUrl)}
@@ -217,7 +217,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   />
                 ) : (
                   <div
-                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-gold-400/50 bg-primary-800 text-gold-300"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg border border-gold-400/50 bg-neutral-900 text-gold-300"
                     aria-hidden="true"
                   >
                     <BookOpen className="h-5 w-5" />

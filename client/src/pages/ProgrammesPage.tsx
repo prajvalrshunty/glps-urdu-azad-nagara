@@ -46,10 +46,10 @@ export default function ProgrammesPage() {
               return (
                 <article
                   key={p.id}
-                  className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-primary-800/40 dark:bg-surface-darkCard"
+                  className="card-hover group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-primary-800/40 dark:bg-surface-darkCard"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-700 dark:bg-primary-900 dark:text-gold-300">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-neutral-100 text-neutral-900 transition-colors duration-200 group-hover:bg-neutral-900 group-hover:text-gold-300 dark:bg-neutral-800 dark:text-gold-300">
+                    <Icon className="h-6 w-6 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
                   </div>
                   <h2 className="mt-4 text-xl font-bold text-gray-900 dark:text-white">
                     {pickLocalized(lang, p.titleEn, p.titleUr, p.titleKn)}

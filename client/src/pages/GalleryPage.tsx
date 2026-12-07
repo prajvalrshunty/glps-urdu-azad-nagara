@@ -73,7 +73,7 @@ export default function GalleryPage() {
                       key={img.id}
                       type="button"
                       onClick={() => setLightboxImg(img)}
-                      className="group overflow-hidden rounded-xl border border-gray-200 bg-surface-light text-start dark:border-primary-800/40 dark:bg-surface-dark"
+                      className="card-hover group overflow-hidden rounded-xl border border-gray-200 bg-surface-light text-start dark:border-primary-800/40 dark:bg-surface-dark"
                     >
                       <img
                         src={apiUrl(img.thumbnailUrl || img.url)}

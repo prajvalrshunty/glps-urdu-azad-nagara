@@ -37,7 +37,7 @@ export default function EventsPage() {
         {list.map((ev) => (
           <article
             key={ev.id}
-            className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-primary-800/40 dark:bg-surface-darkCard"
+            className="card-hover rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-primary-800/40 dark:bg-surface-darkCard"
           >
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-gold-700 dark:text-gold-300">
               <Calendar className="h-4 w-4" aria-hidden="true" />

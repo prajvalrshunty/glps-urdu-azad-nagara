@@ -81,7 +81,7 @@ export default function StaffPage() {
               {staff.map((m) => (
                 <article
                   key={m.id}
-                  className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-primary-800/40 dark:bg-surface-darkCard"
+                  className="card-hover group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-primary-800/40 dark:bg-surface-darkCard"
                 >
                   {m.photoUrl ? (
                     <img

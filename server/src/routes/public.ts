@@ -311,8 +311,8 @@ publicRouter.get('/og-image.svg', async (_req, res, next) => {
 <svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f3428"/>
-      <stop offset="100%" stop-color="#196347"/>
+      <stop offset="0%" stop-color="#050505"/>
+      <stop offset="100%" stop-color="#171717"/>
     </linearGradient>
     <pattern id="motif" width="60" height="60" patternUnits="userSpaceOnUse">
       <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#d4a135" stroke-opacity="0.14" stroke-width="1.5"/>

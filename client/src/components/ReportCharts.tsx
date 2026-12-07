@@ -31,7 +31,7 @@ export default function ReportCharts({ stats }: { stats: Stats }) {
   }, [stats, i18n.language]);
 
   const genderData = [
-    { name: t('reportCard.boys'), value: stats.boys, color: '#196347' },
+    { name: t('reportCard.boys'), value: stats.boys, color: '#171717' },
     { name: t('reportCard.girls'), value: stats.girls, color: '#d4a135' },
   ];
 
@@ -112,7 +112,7 @@ export default function ReportCharts({ stats }: { stats: Stats }) {
               <XAxis dataKey="name" />
               <YAxis />
               <Tooltip />
-              <Bar dataKey="count" fill="#196347" radius={[6, 6, 0, 0]} isAnimationActive={false} />
+              <Bar dataKey="count" fill="#171717" radius={[6, 6, 0, 0]} isAnimationActive={false} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -158,7 +158,7 @@ export default function ReportCharts({ stats }: { stats: Stats }) {
               <Bar
                 dataKey="secondary"
                 name={t('reportCard.availableCount')}
-                fill="#144f3a"
+                fill="#171717"
                 radius={[6, 6, 0, 0]}
                 isAnimationActive={false}
               />

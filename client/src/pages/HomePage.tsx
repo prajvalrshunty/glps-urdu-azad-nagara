@@ -119,7 +119,7 @@ export default function HomePage() {
       />
 
       {/* Hero Section */}
-      <section className="geometric-motif relative overflow-hidden bg-gradient-to-br from-primary-900 via-primary-800 to-primary-950 text-white">
+      <section className="geometric-motif relative overflow-hidden bg-gradient-to-br from-neutral-950 via-neutral-900 to-black text-white">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-primary-950/60 px-3.5 py-1 text-xs font-semibold text-gold-200">
@@ -160,13 +160,13 @@ export default function HomePage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 to="/report-card"
-                className="inline-flex items-center gap-2 rounded-xl bg-gold-400 px-5 py-3 text-sm font-bold text-primary-950 shadow-md transition hover:bg-gold-300"
+                className="btn-hover inline-flex items-center gap-2 rounded-xl bg-gold-400 px-5 py-3 text-sm font-bold text-neutral-950 shadow-md hover:bg-gold-300"
               >
                 {t('home.exploreReportCard')}
               </Link>
               <Link
                 to="/admissions"
-                className="inline-flex items-center gap-2 rounded-xl border border-gold-300/60 bg-primary-950/40 px-5 py-3 text-sm font-semibold text-white transition hover:bg-primary-900"
+                className="btn-hover inline-flex items-center gap-2 rounded-xl border border-gold-300/60 bg-black/50 px-5 py-3 text-sm font-semibold text-white hover:border-gold-300 hover:bg-neutral-900"
               >
                 {t('home.admissionEnquiry')}
               </Link>
@@ -183,12 +183,15 @@ export default function HomePage() {
             return (
               <div
                 key={item.label}
-                className="rounded-2xl border border-primary-800/10 bg-white p-4 shadow-md dark:border-primary-700/40 dark:bg-surface-darkCard"
+                className="card-hover group rounded-2xl border border-neutral-200 bg-white p-4 shadow-md dark:border-neutral-800 dark:bg-surface-darkCard"
               >
                 <div className="flex items-center justify-between">
-                  <Icon className={`h-6 w-6 ${item.accent}`} aria-hidden="true" />
+                  <Icon
+                    className={`h-6 w-6 transition-transform duration-200 group-hover:scale-110 group-hover:text-gold-500 ${item.accent}`}
+                    aria-hidden="true"
+                  />
                 </div>
-                <p className="mt-3 text-2xl font-extrabold text-primary-900 dark:text-white sm:text-3xl">
+                <p className="mt-3 text-2xl font-extrabold text-neutral-900 transition-colors group-hover:text-gold-700 dark:text-white dark:group-hover:text-gold-300 sm:text-3xl">
                   {loading ? '—' : <AnimatedCounter value={item.value} />}
                 </p>
                 <p className="mt-1 text-xs font-medium text-gray-600 dark:text-gray-300 sm:text-sm">
@@ -228,17 +231,17 @@ export default function HomePage() {
                   <Link
                     key={n.id}
                     to={`/notices/${n.id}`}
-                    className="block rounded-xl border border-gray-100 bg-surface-light p-4 transition hover:border-primary-600/40 dark:border-primary-800/30 dark:bg-surface-dark"
+                    className="card-hover group block rounded-xl border border-gray-100 bg-surface-light p-4 dark:border-primary-800/30 dark:bg-surface-dark"
                   >
                     <div className="flex items-center justify-between gap-2 text-xs text-gray-500 dark:text-gray-400">
-                      <span className="rounded bg-primary-100 px-2 py-0.5 font-semibold text-primary-800 dark:bg-primary-900 dark:text-gold-200">
+                      <span className="rounded bg-neutral-900 px-2 py-0.5 font-semibold text-gold-200 dark:bg-neutral-800">
                         {n.category}
                       </span>
                       <span>
                         {n.publishedAt ? formatDateLocalized(n.publishedAt, lang) : ''}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-semibold text-gray-900 dark:text-white">
+                    <h3 className="mt-2 font-semibold text-gray-900 transition-colors group-hover:text-gold-700 dark:text-white dark:group-hover:text-gold-300">
                       {pickLocalized(lang, n.titleEn, n.titleUr, n.titleKn)}
                     </h3>
                   </Link>
@@ -308,10 +311,10 @@ export default function HomePage() {
               return (
                 <div
                   key={h.title}
-                  className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-primary-800/40 dark:bg-surface-darkCard"
+                  className="card-hover group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-primary-800/40 dark:bg-surface-darkCard"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-700 dark:bg-primary-900 dark:text-gold-300">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-neutral-100 text-neutral-900 transition-colors duration-200 group-hover:bg-neutral-900 group-hover:text-gold-300 dark:bg-neutral-800 dark:text-gold-300 dark:group-hover:bg-gold-400 dark:group-hover:text-neutral-950">
+                    <Icon className="h-5 w-5 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
                   </div>
                   <h3 className="mt-3 font-semibold text-gray-900 dark:text-white">
                     {h.title}
@@ -361,13 +364,13 @@ export default function HomePage() {
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 to="/contact"
-                className="rounded-xl bg-primary-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-800"
+                className="btn-hover rounded-xl bg-neutral-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-black hover:text-gold-200 dark:bg-gold-400 dark:text-neutral-950 dark:hover:bg-gold-300"
               >
                 {t('nav.contact')}
               </Link>
               <Link
                 to="/admissions"
-                className="rounded-xl border border-primary-700 px-4 py-2.5 text-sm font-semibold text-primary-800 hover:bg-primary-50 dark:border-gold-400 dark:text-gold-200 dark:hover:bg-primary-900/40"
+                className="btn-hover rounded-xl border border-neutral-800 px-4 py-2.5 text-sm font-semibold text-neutral-900 hover:bg-neutral-900 hover:text-white dark:border-gold-400 dark:text-gold-200 dark:hover:bg-gold-400 dark:hover:text-neutral-950"
               >
                 {t('nav.admissions')}
               </Link>

@@ -149,11 +149,11 @@ export default function FacilitiesPage() {
             return (
               <div
                 key={c.title}
-                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-primary-800/40 dark:bg-surface-darkCard"
+                className="card-hover group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-primary-800/40 dark:bg-surface-darkCard"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-50 text-primary-700 dark:bg-primary-900 dark:text-gold-300">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-neutral-100 text-neutral-900 transition-colors duration-200 group-hover:bg-neutral-900 group-hover:text-gold-300 dark:bg-neutral-800 dark:text-gold-300 dark:group-hover:bg-gold-400 dark:group-hover:text-neutral-950">
+                    <Icon className="h-5 w-5 transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
                   </div>
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-semibold ${

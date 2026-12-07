@@ -72,7 +72,7 @@ export default function NoticesPage() {
             items.map((n) => (
               <article
                 key={n.id}
-                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-primary-600/40 dark:border-primary-800/40 dark:bg-surface-darkCard"
+                className="card-hover group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-primary-800/40 dark:bg-surface-darkCard"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 dark:text-gray-400">
                   <div className="flex items-center gap-2">

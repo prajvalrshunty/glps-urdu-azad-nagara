@@ -252,7 +252,7 @@ export async function generateReportCardPdf(
   const align = lang === 'ur' ? 'right' : 'left';
 
   // Header Banner
-  doc.rect(0, 0, doc.page.width, 96).fill('#144f3a');
+  doc.rect(0, 0, doc.page.width, 96).fill('#111111');
   doc.fillColor('#f5eccb').font(headingFont).fontSize(17);
   const schoolName =
     lang === 'ur' && notoArabic
@@ -281,7 +281,7 @@ export async function generateReportCardPdf(
       doc.addPage();
       doc.y = 42;
     }
-    doc.font(headingFont).fontSize(12).fillColor('#144f3a');
+    doc.font(headingFont).fontSize(12).fillColor('#111111');
     doc.text(fmt(title), 42, doc.y, { width: doc.page.width - 84, align });
     doc
       .moveTo(42, doc.y + 2)
