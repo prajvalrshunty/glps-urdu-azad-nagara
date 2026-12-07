@@ -132,13 +132,8 @@ export default function HomePage() {
                 ? pickLocalized(lang, school.nameEn, school.nameUr, school.nameKn)
                 : 'GLPS (URDU) - AZAD NAGARA, W.NO 6'}
             </h1>
-            <p
-              className="mt-2 text-lg font-semibold text-gold-200 sm:text-xl"
-              dir={lang === 'ur' ? 'ltr' : 'rtl'}
-            >
-              {lang === 'ur'
-                ? school?.nameEn || 'GLPS (URDU) - AZAD NAGARA, W.NO 6'
-                : school?.nameUr || 'گورنمنٹ لوئر پرائمری اسکول (اردو) – آزاد نگر، وارڈ نمبر 6'}
+            <p className="mt-2 text-base font-medium text-gold-200 sm:text-lg">
+              {t('brand.subtitle')}
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm">

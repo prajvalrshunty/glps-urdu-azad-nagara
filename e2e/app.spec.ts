@@ -6,10 +6,12 @@ test.describe('GLPS (Urdu) Azad Nagara E2E', () => {
   }) => {
     await page.goto('/');
 
-    // Default English LTR
+    // Default English LTR (no Urdu text in main hero/dashboard)
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('body')).toContainText('29140208808');
+    const mainText = await page.locator('main').innerText();
+    expect(mainText).not.toMatch(/[\u0600-\u06FF]/);
 
     // Internal survey notes must NOT appear publicly
     const homeText = await page.locator('body').innerText();
