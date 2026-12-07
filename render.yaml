@@ -24,7 +24,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CLIENT_ORIGIN
-        value: https://glps-urdu-azad-nagara.onrender.com
+        value: https://glps-urdu-azad-nagara.vercel.app,https://glps-urdu-azad-nagara.onrender.com
       - key: PUBLIC_SITE_URL
         value: https://glps-urdu-azad-nagara.onrender.com
       - key: ADMIN_EMAIL

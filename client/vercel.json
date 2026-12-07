@@ -1,0 +1,28 @@
+{
+  "framework": "vite",
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://glps-urdu-azad-nagara.onrender.com/api/$1"
+    },
+    {
+      "source": "/uploads/(.*)",
+      "destination": "https://glps-urdu-azad-nagara.onrender.com/uploads/$1"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "https://glps-urdu-azad-nagara.onrender.com/sitemap.xml"
+    },
+    {
+      "source": "/robots.txt",
+      "destination": "https://glps-urdu-azad-nagara.onrender.com/robots.txt"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
