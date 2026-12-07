@@ -1,0 +1,39 @@
+databases:
+  - name: glps-azad-nagara-db
+    databaseName: glps_azad_nagara
+    user: glps_user
+    plan: free
+
+services:
+  - type: web
+    name: glps-urdu-azad-nagara
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npx prisma generate --schema server/prisma/schema.prisma && npm run build
+    startCommand: npx prisma migrate deploy --schema server/prisma/schema.prisma && npm run start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      - key: DATABASE_URL
+        fromDatabase:
+          name: glps-azad-nagara-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        value: https://glps-urdu-azad-nagara.onrender.com
+      - key: PUBLIC_SITE_URL
+        value: https://glps-urdu-azad-nagara.onrender.com
+      - key: ADMIN_EMAIL
+        value: hm@glpsazadnagara.edu.in
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
