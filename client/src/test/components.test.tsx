@@ -110,7 +110,7 @@ const mockDerived = {
 
 describe('Client UI Components', () => {
   beforeEach(async () => {
-    await i18n.changeLanguage('ur');
+    await i18n.changeLanguage('en');
     vi.stubGlobal(
       'fetch',
       vi.fn(async (input: RequestInfo | URL) => {
@@ -162,7 +162,7 @@ describe('Client UI Components', () => {
     );
   });
 
-  it('defaults to Urdu RTL and switches between English and Kannada', async () => {
+  it('defaults to English LTR and switches between Urdu RTL and Kannada', async () => {
     const user = userEvent.setup();
     render(
       <HelmetProvider>
@@ -176,12 +176,12 @@ describe('Client UI Components', () => {
       </HelmetProvider>,
     );
 
-    expect(document.documentElement.dir).toBe('rtl');
-    expect(document.documentElement.lang).toBe('ur');
-
-    await user.click(screen.getByTestId('lang-btn-en'));
     expect(document.documentElement.dir).toBe('ltr');
     expect(document.documentElement.lang).toBe('en');
+
+    await user.click(screen.getByTestId('lang-btn-ur'));
+    expect(document.documentElement.dir).toBe('rtl');
+    expect(document.documentElement.lang).toBe('ur');
 
     await user.click(screen.getByTestId('lang-btn-kn'));
     expect(document.documentElement.dir).toBe('ltr');

@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('GLPS (Urdu) Azad Nagara E2E', () => {
-  test('defaults to Urdu RTL, switches languages, and verifies report card & privacy', async ({
+  test('defaults to English LTR, switches languages, and verifies report card & privacy', async ({
     page,
   }) => {
     await page.goto('/');
 
-    // Default Urdu RTL
-    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'ur');
+    // Default English LTR
+    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
     await expect(page.locator('body')).toContainText('29140208808');
 
     // Internal survey notes must NOT appear publicly
@@ -16,10 +16,10 @@ test.describe('GLPS (Urdu) Azad Nagara E2E', () => {
     expect(homeText).not.toContain('Ameer Irshad');
     expect(homeText).not.toContain('CC Camera');
 
-    // Switch to English LTR
-    await page.getByTestId('lang-btn-en').click();
-    await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    // Switch to Urdu RTL
+    await page.getByTestId('lang-btn-ur').click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ur');
 
     // Switch to Kannada
     await page.getByTestId('lang-btn-kn').click();

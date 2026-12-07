@@ -20,7 +20,7 @@ function detectInitialLang(): SupportedLang {
       return saved;
     }
   }
-  return 'ur';
+  return 'en';
 }
 
 export function applyDocumentDirection(lang: SupportedLang) {

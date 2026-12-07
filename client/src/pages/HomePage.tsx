@@ -128,10 +128,17 @@ export default function HomePage() {
             </span>
 
             <h1 className="mt-4 text-2xl font-bold leading-snug text-white sm:text-4xl">
-              {school?.nameUr || 'گورنمنٹ لوئر پرائمری اسکول (اردو) – آزاد نگر، وارڈ نمبر 6'}
+              {school
+                ? pickLocalized(lang, school.nameEn, school.nameUr, school.nameKn)
+                : 'GLPS (URDU) - AZAD NAGARA, W.NO 6'}
             </h1>
-            <p className="mt-2 text-lg font-semibold text-gold-200 sm:text-xl" dir="ltr">
-              {school?.nameEn || 'GLPS (URDU) - AZAD NAGARA, W.NO 6'}
+            <p
+              className="mt-2 text-lg font-semibold text-gold-200 sm:text-xl"
+              dir={lang === 'ur' ? 'ltr' : 'rtl'}
+            >
+              {lang === 'ur'
+                ? school?.nameEn || 'GLPS (URDU) - AZAD NAGARA, W.NO 6'
+                : school?.nameUr || 'گورنمنٹ لوئر پرائمری اسکول (اردو) – آزاد نگر، وارڈ نمبر 6'}
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm">

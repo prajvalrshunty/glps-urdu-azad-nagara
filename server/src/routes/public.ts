@@ -273,9 +273,9 @@ publicRouter.get('/pages/:slug', async (req, res, next) => {
 
 publicRouter.get('/report-card.pdf', async (req, res, next) => {
   try {
-    const rawLang = String(req.query.lang || 'ur').toLowerCase();
+    const rawLang = String(req.query.lang || 'en').toLowerCase();
     const lang: ReportLang =
-      rawLang === 'en' || rawLang === 'kn' || rawLang === 'ur' ? rawLang : 'ur';
+      rawLang === 'en' || rawLang === 'kn' || rawLang === 'ur' ? rawLang : 'en';
 
     const [school, stats] = await Promise.all([
       prisma.school.findUnique({ where: { id: 1 } }),
