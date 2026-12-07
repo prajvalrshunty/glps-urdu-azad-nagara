@@ -9,8 +9,8 @@ services:
     name: glps-urdu-azad-nagara
     runtime: node
     plan: free
-    buildCommand: npm ci && npx prisma generate --schema server/prisma/schema.prisma && npm run build
-    startCommand: npx prisma migrate deploy --schema server/prisma/schema.prisma && npm run start
+    buildCommand: npm ci --include=dev && ./node_modules/.bin/prisma generate --schema server/prisma/schema.prisma && npm run build
+    startCommand: ./node_modules/.bin/prisma migrate deploy --schema server/prisma/schema.prisma && npm run start
     healthCheckPath: /api/v1/health
     envVars:
       - key: NODE_ENV
@@ -32,8 +32,8 @@ services:
       - key: ADMIN_PASSWORD
         sync: false
       - key: CLOUDINARY_CLOUD_NAME
-        sync: false
+        value: ""
       - key: CLOUDINARY_API_KEY
-        sync: false
+        value: ""
       - key: CLOUDINARY_API_SECRET
-        sync: false
+        value: ""
